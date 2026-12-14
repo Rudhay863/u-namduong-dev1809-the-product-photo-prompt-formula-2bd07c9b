@@ -20,7 +20,22 @@ ENTRY = (
 )
 
 
+def validate_entry(entry: str) -> None:
+    """Fail loudly if the entry violates the bounty length limits."""
+    char_count = len(entry)
+    word_count = len(entry.split())
+    if not 1 <= char_count <= 780:
+        raise ValueError(
+            f"entry must be 1-780 characters, got {char_count}"
+        )
+    if word_count >= 120:
+        raise ValueError(
+            f"entry must be under 120 words, got {word_count}"
+        )
+
+
 def main() -> None:
+    validate_entry(ENTRY)
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     try:
         output_dir.mkdir(parents=True, exist_ok=True)
